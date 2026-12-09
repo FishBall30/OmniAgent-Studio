@@ -1,0 +1,9 @@
+.git
+.venv
+.local
+models
+logs
+__pycache__
+.env
+*.sqlite3
+*.db

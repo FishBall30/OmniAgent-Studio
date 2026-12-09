@@ -1,0 +1,9 @@
+{
+  "recorded_utc": "2026-12-09T03:24:19.683265+00:00",
+  "first_status": "completed",
+  "second_status": "completed",
+  "conversation_messages": 4,
+  "second_similar_candidate": "4462788e221d453c875b44906f9885d6",
+  "mode": "offline-scripted-NOT-model-inference",
+  "scope": "Real Gradio API round trip, two turns, scripted controller; not browser visual validation"
+}

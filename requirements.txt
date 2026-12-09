@@ -1,0 +1,8 @@
+# Direct dependencies pinned to the locally verified Python 3.12 environment.
+numpy==2.5.4
+pillow==13.0.0
+pydantic==2.14.4
+opencv-python-headless==5.1.0.95
+faiss-cpu==1.16.1
+openai==3.66.0
+gradio==6.33.0

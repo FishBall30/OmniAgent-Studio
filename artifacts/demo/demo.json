@@ -1,0 +1,111 @@
+{
+  "mode": "offline-scripted-NOT-model-inference",
+  "status": "completed",
+  "answer": "Offline scripted demonstration: growth is 25%. The crop, calculation and memory operations actually ran; no model read this image.",
+  "evidence_summary": "Fixture input 120 -> 150; arithmetic tool returned 25.",
+  "trace": [
+    {
+      "step": 0,
+      "action": "tool",
+      "name": "crop_and_zoom",
+      "arguments": {
+        "asset_id": "af4c0331720b413bc75df868f2c7f4df126e4bd8c390cbe132dfec77bf64017f",
+        "bbox": [
+          80,
+          80,
+          470,
+          320
+        ],
+        "scale": 2
+      },
+      "result": {
+        "asset_ids": [
+          "ee6edcc756701966fe2d20b2aae97b6aac22277accac62322b03fc764c4f8257"
+        ],
+        "parent": "af4c0331720b413bc75df868f2c7f4df126e4bd8c390cbe132dfec77bf64017f",
+        "bbox": [
+          80,
+          80,
+          470,
+          320
+        ],
+        "size": [
+          780,
+          480
+        ],
+        "note": "Interpolation enlarges existing pixels; it does not recover absent detail."
+      },
+      "evidence_summary": "Scripted fixture labels are 120 and 150; inspect the chart region."
+    },
+    {
+      "step": 1,
+      "action": "tool",
+      "name": "run_python_calc",
+      "arguments": {
+        "expression": "(150-120)/120*100"
+      },
+      "result": {
+        "expression": "(150-120)/120*100",
+        "value": 25.0
+      },
+      "evidence_summary": ""
+    },
+    {
+      "step": 2,
+      "action": "tool",
+      "name": "memory_save",
+      "arguments": {
+        "text": "Synthetic demo fixture: 2024=120, 2025=150, growth=25%",
+        "fact_key": "demo.chart",
+        "asset_ids": [
+          "af4c0331720b413bc75df868f2c7f4df126e4bd8c390cbe132dfec77bf64017f"
+        ]
+      },
+      "result": {
+        "id": "0ef8e7d2b4d94b3e825a61ccc6b37bbe",
+        "supersedes": null,
+        "similar_candidate": null,
+        "verified": false,
+        "note": "Model-generated memories are unverified; similarity never overwrites a fact."
+      },
+      "evidence_summary": ""
+    },
+    {
+      "step": 3,
+      "action": "tool",
+      "name": "memory_search",
+      "arguments": {
+        "query": "Synthetic demo chart growth",
+        "limit": 1
+      },
+      "result": [
+        {
+          "id": "0ef8e7d2b4d94b3e825a61ccc6b37bbe",
+          "text": "Synthetic demo fixture: 2024=120, 2025=150, growth=25%",
+          "fact_key": "demo.chart",
+          "asset_ids": [
+            "af4c0331720b413bc75df868f2c7f4df126e4bd8c390cbe132dfec77bf64017f"
+          ],
+          "similarity": 0.3922322690486908,
+          "score": 0.5299509744879273,
+          "created": 1796786462.795858,
+          "verified": false
+        }
+      ],
+      "evidence_summary": ""
+    },
+    {
+      "step": 4,
+      "action": "final",
+      "evidence_summary": "Fixture input 120 -> 150; arithmetic tool returned 25."
+    }
+  ],
+  "elapsed_seconds": 0.03200000000651926,
+  "embedding_backend": "hash-lexical-test-only-v1",
+  "index_backend": "faiss",
+  "recorded_utc": "2026-12-09T03:21:02.805992+00:00",
+  "python": "3.12.10",
+  "platform": "Windows",
+  "input_sha256": "af4c0331720b413bc75df868f2c7f4df126e4bd8c390cbe132dfec77bf64017f",
+  "visual_feedback_verified": true
+}

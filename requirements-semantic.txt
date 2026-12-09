@@ -1,0 +1,6 @@
+# Optional separate environment. These integrations require real model downloads.
+# Resolve for the chosen CUDA platform, then record pip freeze and model revisions.
+-r requirements.txt
+sentence-transformers>=3,<6
+transformers>=4.49,<5
+torch>=2.5
