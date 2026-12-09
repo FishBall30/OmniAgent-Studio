@@ -90,6 +90,7 @@ python -m scripts.benchmark requests.jsonl --output artifacts/benchmarks/vllm.js
 
 - 未完成真实 vLLM 服务、BGE/CLIP 检索质量、微调权重和端到端视觉正确率验收；没有编造 TTFT、吞吐或准确率表。
 - OpenCV 时间戳按 `frame_index / nominal_fps`；可变帧率视频必须另用 ffmpeg PTS 核验。解码20秒预算在帧间检查，不是恶意媒体的操作系统级硬隔离。
+- 调度器采用协作式 deadline：后端返回、工具执行完成、最终结果接收与返回前均检查时间；逾期结果不交给模型或作为成功答案返回。它不能硬中断挂死的 C 库或不响应取消的工具，已经完成的文件/记忆写入也不会因超时自动回滚；trace 会标注可能已发生副作用。
 - 六图上限是输入数量预算；具体视觉 token 和文字 token 仍取决于模型 processor，目标环境需核验 `max_pixels` 和上下文上限。
 - 这是本地单用户 Demo。不要直接暴露公网；数据库和资产没有多租户授权、加密、保留期清理或服务端硬隔离。
 - 自动记忆是候选事实。相似度不是矛盾检测器，裁剪插值不是超分辨率恢复，证据摘要也不是正确性的证明。
