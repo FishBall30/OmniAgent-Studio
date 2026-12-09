@@ -73,6 +73,8 @@ python app.py --mode live
 
 **BGE/CLIP 语义模式：** 安装 `requirements-semantic.txt`；分别从官方模型卡核验许可并下载固定 revision 到本地，设置 `BGE_MODEL_PATH`、可选 `CLIP_MODEL_PATH`，运行 `python app.py --mode live --semantic --data-root .local/semantic`。不允许将已有 Hash 存储换嵌入模型后继续使用；新模型要新建存储或明确重算。可使用官方 Hugging Face 或 ModelScope 下载，记录实际仓库、commit、文件哈希；镜像只影响下载渠道，不替代来源与许可核验。
 
+BGE和CLIP均可在CPU执行，语义检索本身不要求云GPU；当前CLIP适配器默认CPU，SentenceTransformer按其环境选择设备。需要固定CPU时应显式使用`SentenceTransformer(..., device="cpu")`并记录配置。本机曾实测仅剩约0.4–1.2GiB系统内存，因此目前尚未加载这些权重验证，不能把RAM不足写成“必须有GPU”。
+
 ## 测试、性能和复现
 
 ```bash
@@ -83,6 +85,16 @@ python -m scripts.benchmark requests.jsonl --output artifacts/benchmarks/vllm.js
 ```
 
 `requests.jsonl` 每行 `{"id":"case-001","messages":[{"role":"user","content":[{"type":"text","text":"..."},{"type":"image_url","image_url":{"url":"data:image/png;base64,..."}}]}]}`。基准测量第一块非空内容的 TTFT、总延迟与真实 usage 输出 token 吞吐；失败请求保留，不以空输出冒充成功。请用相同20条输入、相同输出预算、同一模型与精度分别跑冷/热缓存及不同并发；不得把 scripted Demo 的毫秒耗时当成模型速度。
+
+**原生Transformers与API对照入口（尚未进行真实模型性能实测）：** 在独立模型环境安装匹配平台的Torch、`transformers==4.51.3`、Accelerate及qwen-vl-utils；命令只读取已有本地权重，不自动下载。两侧使用相同JSONL，视频统一成相同时间戳的帧图片，原生入口拒绝远程图片URL。以下`MODEL_REVISION`须替换为实际权重commit：
+
+```bash
+python -m scripts.benchmark_transformers requests.jsonl --model-path /path/to/local/model --model-id Qwen/Qwen2.5-VL-3B-Instruct --revision MODEL_REVISION --output artifacts/benchmarks/native.json --max-output-tokens 256 --warmup 1
+python -m scripts.benchmark requests.jsonl --revision MODEL_REVISION --output artifacts/benchmarks/api.json --max-output-tokens 256 --warmup 1 --concurrency 1
+python -m scripts.compare_benchmarks artifacts/benchmarks/native.json artifacts/benchmarks/api.json --output artifacts/benchmarks/comparison.json
+```
+
+原生流式`put/end`回调跳过prompt，分别记录首个生成token到达host的时间及首个非空解码文本时间；它没有将`TextIteratorStreamer`按词缓冲后的chunk冒充精确首token。起点在预处理前，包含图像处理和H2D，另列预处理、generate墙钟时长和真实输入/输出token数，并将回调计数与生成序列长度核对。API时间从HTTP请求开始到首个非空content chunk，含网络、排队和分块缓冲。**两者都不是CUDA事件测得的纯GPU时间，不能直接把两种TTFT相除宣称内核加速。** 对照脚本要求manifest哈希、生成配置和声明revision一致，分列指标而不制造加速比；实际模型、精度、图像processor限制、缓存、设备和输出质量仍须对齐。结果记录环境与失败/预热请求；模型加载时间单列并排除出逐请求测量。假时钟测试仅验证计时与流式边界，不构成任何模型性能证据。
 
 `requirements.txt` 固定本次已安装的直接依赖，完整实测快照见 `experiments/environment.json`。可重新安装与功能复现不等于跨平台逐位一致；CUDA、模型 revision、服务端依赖需单独记录。Dockerfile 是 UI 离线演示镜像，尚未在本机构建验证，不包含 vLLM/GPU 权重。
 
@@ -100,5 +112,6 @@ python -m scripts.benchmark requests.jsonl --output artifacts/benchmarks/vllm.js
 - [vLLM OpenAI-compatible server](https://docs.vllm.ai/en/latest/serving/openai_compatible_server/)
 - [vLLM multimodal inputs](https://docs.vllm.ai/en/latest/features/multimodal_inputs/)
 - [Qwen2.5-VL-3B-Instruct model card](https://huggingface.co/Qwen/Qwen2.5-VL-3B-Instruct)
+- [Transformers4.51.3 generation / streamer接口](https://huggingface.co/docs/transformers/v4.51.3/en/internal/generation_utils)
 
 核验日期：2026-12-09。上游文档会变化，部署时以实际安装版本和 `--help` 为准。
