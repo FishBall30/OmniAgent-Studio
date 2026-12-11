@@ -7,7 +7,7 @@
 
 面试实战用多模态 Agent：保留视觉证据、按需裁剪与回查、受限计算、短期摘要、可持久化的长期记忆。用于本地研究与演示；尚未完成生产部署验收。
 
-**验证状态：** 本地工具、FAISS 索引、视频抽帧、记忆持久化与 scripted 调度闭环已实测。`artifacts/demo/demo.json` 是真实工具执行记录，但控制器是显式脚本，**不是 VLM 识图能力、vLLM 性能或 BGE/CLIP 语义检索成绩**。这些外部模型链路须在目标 GPU 环境运行 `live_smoke` 和评测后再填写结果。CI 徽章展示 GitHub 实际状态，不手工写 passing。
+**验证状态：** 本地工具、FAISS 索引、视频抽帧、记忆持久化与 scripted 调度闭环已实测。`artifacts/demo/demo.json` 是真实工具执行记录，但控制器是显式脚本，**不是 VLM 识图能力、vLLM 性能或 BGE/CLIP 语义检索成绩**。BGE已有另列的小规模CPU实测记录；CLIP未验证，真实VLM/vLLM链路仍待目标环境的`live_smoke`与评测。CI 徽章展示 GitHub 实际状态，不手工写 passing。
 
 ## 三行启动（Python 3.12，已进入独立虚拟环境）
 
@@ -73,9 +73,11 @@ python app.py --mode live
 
 **BGE/CLIP 语义模式：** 安装 `requirements-semantic.txt`；分别从官方模型卡核验许可并下载固定 revision 到本地，设置 `BGE_MODEL_PATH`、可选 `CLIP_MODEL_PATH`，运行 `python app.py --mode live --semantic --data-root .local/semantic`。不允许将已有 Hash 存储换嵌入模型后继续使用；新模型要新建存储或明确重算。可使用官方 Hugging Face 或 ModelScope 下载，记录实际仓库、commit、文件哈希；镜像只影响下载渠道，不替代来源与许可核验。
 
-BGE和CLIP均可在CPU执行，语义检索本身不要求云GPU；当前CLIP适配器默认CPU，SentenceTransformer按其环境选择设备。需要固定CPU时应显式使用`SentenceTransformer(..., device="cpu")`并记录配置。本机曾实测仅剩约0.4–1.2GiB系统内存，因此目前尚未加载这些权重验证，不能把RAM不足写成“必须有GPU”。
+BGE和CLIP均可在CPU执行，语义检索本身不要求云GPU；当前CLIP适配器默认CPU，SentenceTransformer按其环境选择设备。本机可用RAM恢复后，已于2026-12-10运行真实BGE小模型的CPU检索诊断：12条自拟事实（替换后11条active）、8条固定查询，首位命中7/8、前三位8/8；SQLite重开与FAISS重建排序一致。模型与数据均有哈希，失败查询保留；这不是公开基准或完整Agent质量验收。CLIP仍未加载验证。详见[实测协议与原始结果](experiments/2026-12-10-memory-diagnostic.md)，复跑使用独立`requirements-semantic-cpu.txt`环境。
 
 ## 测试、性能和复现
+
+2026-12-11整体验证：**49项测试通过，Ruff通过**。评测明确区分缺终止事件、空文本和预算截断；两侧延迟只在共同成功ID上配对，同时保留全量失败。已有输出文件会被拒绝，防止新报告覆盖原始证据。详见[回归与失败记录](experiments/2026-12-10-benchmark-fixes.md)。
 
 ```bash
 pip install -r requirements-dev.txt
@@ -100,7 +102,7 @@ python -m scripts.compare_benchmarks artifacts/benchmarks/native.json artifacts/
 
 ## 已知限制与待完成项
 
-- 未完成真实 vLLM 服务、BGE/CLIP 检索质量、微调权重和端到端视觉正确率验收；没有编造 TTFT、吞吐或准确率表。
+- 未完成真实 vLLM 服务、CLIP 检索质量、微调权重和端到端视觉正确率验收；BGE仅完成8条自拟查询的小规模CPU诊断，不能泛化成检索质量保证；没有真实模型TTFT或吞吐结果。
 - OpenCV 时间戳按 `frame_index / nominal_fps`；可变帧率视频必须另用 ffmpeg PTS 核验。解码20秒预算在帧间检查，不是恶意媒体的操作系统级硬隔离。
 - 调度器采用协作式 deadline：后端返回、工具执行完成、最终结果接收与返回前均检查时间；逾期结果不交给模型或作为成功答案返回。它不能硬中断挂死的 C 库或不响应取消的工具，已经完成的文件/记忆写入也不会因超时自动回滚；trace 会标注可能已发生副作用。
 - 六图上限是输入数量预算；具体视觉 token 和文字 token 仍取决于模型 processor，目标环境需核验 `max_pixels` 和上下文上限。

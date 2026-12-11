@@ -10,6 +10,9 @@ __pycache__/
 logs/
 models/
 *.sqlite3
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
 *.db
 *.safetensors
 *.bin
@@ -19,3 +22,4 @@ models/
 *.key
 artifacts/live-smoke.json
 artifacts/benchmarks/
+artifacts/semantic-memory/

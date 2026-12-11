@@ -1,0 +1,64 @@
+{
+  "recorded_utc": "2026-12-10T00:36:25.973478+00:00",
+  "python": "3.12.10",
+  "platform": "Windows",
+  "checks": [
+    {
+      "command": [
+        "python",
+        "-m",
+        "ruff",
+        "check",
+        "."
+      ],
+      "exit_code": 0,
+      "stdout": "All checks passed!\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "python",
+        "-m",
+        "pytest",
+        "-q"
+      ],
+      "exit_code": 1,
+      "stdout": "F.............................................                           [100%]\n================================== FAILURES ===================================\n__________________________ test_openai_http_contract __________________________\n\n    def test_openai_http_contract():\n        captured = []\n    \n        class Handler(BaseHTTPRequestHandler):\n            def log_message(self, *args):\n                return\n    \n            def do_POST(self):\n                captured.append((self.path, json.loads(self.rfile.read(int(self.headers[\"Content-Length\"])))))\n                payload = {\"id\": \"fake-contract-test\", \"object\": \"chat.completion\", \"created\": 0,\n                           \"model\": \"fixture\", \"choices\": [{\"index\": 0, \"finish_reason\": \"stop\",\n                           \"message\": {\"role\": \"assistant\", \"content\": '{\"action\":\"final\",\"answer\":\"fixture\"}'}}]}\n                data = json.dumps(payload).encode()\n                self.send_response(200)\n                self.send_header(\"Content-Type\", \"application/json\")\n                self.send_header(\"Content-Length\", str(len(data)))\n                self.end_headers()\n                self.wfile.write(data)\n    \n        server = ThreadingHTTPServer((\"127.0.0.1\", 0), Handler)\n        thread = threading.Thread(target=server.serve_forever, daemon=True)\n        thread.start()\n        try:\n            backend = OpenAIBackend(base_url=f\"http://127.0.0.1:{server.server_port}/v1\", model=\"fixture\")\n            messages = [{\"role\": \"user\", \"content\": [\n                {\"type\": \"text\", \"text\": \"test\"},\n                {\"type\": \"image_url\", \"image_url\": {\"url\": \"data:image/png;base64,FAKE_FIXTURE\"}},\n            ]}]\n>           assert json.loads(backend.complete(messages))[\"answer\"] == \"fixture\"\n                              ^^^^^^^^^^^^^^^^^^^^^^^^^^\n\ntests\\test_api_contract.py:37: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _\nagent\\backends.py:16: in complete\n    response = self.client.with_options(timeout=timeout).chat.completions.create(\n..\\.venv\\Lib\\site-packages\\openai\\_utils\\_utils.py:298: in wrapper\n    return func(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^\n..\\.venv\\Lib\\site-packages\\openai\\resources\\chat\\completions\\completions.py:1611: in create\n    return self._post(\n..\\.venv\\Lib\\site-packages\\openai\\_base_client.py:1484: in post\n    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))\n                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _\n\nself = <openai.OpenAI object at 0x000001A0AC6B2CC0>\ncast_to = <class 'openai.types.chat.chat_completion.ChatCompletion'>\noptions = FinalRequestOptions(method='post', url='/chat/completions', params={}, headers=NOT_GIVEN, max_retries=NOT_GIVEN, timeo...,FAKE_FIXTURE'}}]}], 'max_tokens': 512, 'response_format': {'type': 'json_object'}, 'temperature': 0}, extra_json=None)\nstream = False\nstream_cls = openai.Stream[openai.types.chat.chat_completion_chunk.ChatCompletionChunk]\n\n    def request(\n        self,\n        cast_to: Type[ResponseT],\n        options: FinalRequestOptions,\n        *,\n        stream: bool = False,\n        stream_cls: type[_StreamT] | None = None,\n    ) -> ResponseT | _StreamT:\n        cast_to = self._maybe_override_cast_to(cast_to, options)\n    \n        # create a copy of the options we were given so that if the\n        # options are mutated later & we then retry, the retries are\n        # given the original options\n        input_options = model_copy(options)\n        if input_options.idempotency_key is None and input_options.method.lower() != \"get\":\n            # ensure the idempotency key is reused between requests\n            input_options.idempotency_key = self._idempotency_key()\n    \n        response: httpx2.Response | None = None\n        max_retries = input_options.get_max_retries(self.max_retries)\n        self._validate_max_retries(max_retries)\n    \n        retries_taken = 0\n        for retries_taken in range(max_retries + 1):\n            options = model_copy(input_options)\n            options = self._prepare_options(options)\n            request_body_replay = _RequestBodyReplay(options)\n    \n            remaining_retries = max_retries - retries_taken\n            request = self._build_request(options, retries_taken=retries_taken)\n            self._prepare_request(request)\n    \n            kwargs: HttpxSendArgs = {}\n            custom_auth = self._custom_auth(options.security)\n            if custom_auth is not None:\n                kwargs[\"auth\"] = (\n                    normalize_httpx2_auth(custom_auth)\n                    if is_httpx2_sync_client(self._client)\n                    else normalize_legacy_httpx_auth(custom_auth)\n                )\n    \n            if options.follow_redirects is not None:\n                kwargs[\"follow_redirects\"] = options.follow_redirects\n    \n            log.debug(\"Sending HTTP Request: %s\", get_http_method_for_logging(request.method))\n    \n            response = None\n            try:\n                response = self._send_request(\n                    request,\n                    stream=stream or self._should_stream_response_body(request=request),\n                    **kwargs,\n                )\n            except timeout_exceptions() as err:\n                log.debug(\"Encountered a timeout exception: %s\", type(err).__name__)\n    \n                if remaining_retries > 0 and request_body_replay.rewind():\n                    self._sleep_for_retry(\n                        retries_taken=retries_taken,\n                        max_retries=max_retries,\n                        options=input_options,\n                        response=None,\n                    )\n                    continue\n    \n                log.debug(\"Raising timeout error\")\n                raise APITimeoutError(request=request) from err\n            except OpenAIError as err:\n                # Propagate OpenAIErrors as-is, without retrying or wrapping in APIConnectionError\n                raise err\n            except request_exceptions() as err:\n                log.debug(\"Encountered exception: %s\", type(err).__name__)\n    \n                if remaining_retries > 0 and request_body_replay.rewind():\n                    self._sleep_for_retry(\n                        retries_taken=retries_taken,\n                        max_retries=max_retries,\n                        options=input_options,\n                        response=None,\n                    )\n                    continue\n    \n                log.debug(\"Raising connection error\")\n                raise APIConnectionError(request=request) from err\n    \n            log.debug(\n                \"HTTP Response: %s %i\",\n                get_http_method_for_logging(request.method),\n                response.status_code,\n            )\n            log.debug(\"request_id: %s\", response.headers.get(\"x-request-id\"))\n    \n            try:\n                response.raise_for_status()\n            except status_exceptions() as err:  # thrown on 4xx and 5xx status code\n                log.debug(\"Encountered an HTTP status error: %i\", response.status_code)\n    \n                if remaining_retries > 0 and self._should_retry(err.response) and request_body_replay.rewind():\n                    err.response.close()\n                    self._sleep_for_retry(\n                        retries_taken=retries_taken,\n                        max_retries=max_retries,\n                        options=input_options,\n                        response=response,\n                    )\n                    continue\n    \n                # If the response is streamed then we need to explicitly read the response\n                # to completion before attempting to access the response text.\n                if not err.response.is_closed:\n                    err.response.read()\n    \n                log.debug(\"Re-raising status error\")\n>               raise self._make_status_error_from_response(err.response) from None\nE               openai.InternalServerError: Error code: 502\n\n..\\.venv\\Lib\\site-packages\\openai\\_base_client.py:1258: InternalServerError\n=========================== short test summary info ===========================\nFAILED tests/test_api_contract.py::test_openai_http_contract - openai.Interna...\n1 failed, 45 passed in 2.34s\n",
+      "stderr": ""
+    }
+  ],
+  "source_sha256": {
+    "agent/__init__.py": "422a649641a3b23ef848f3d2ddc83c8c8dead1744c5c806c3c779a68b1616937",
+    "agent/backends.py": "8a7b7f4904ee0f61834655c9a9e325a2bf9ba28154535c97329802e855cee737",
+    "agent/factory.py": "26c7ad3ada2088ac1d862163c048baf6faeac92c4339fcfe2c5ae6fc2851ed4b",
+    "agent/runner.py": "9cd3751d88221eff3a2d36f3d79a8c651ce80d073d7b936d19ddbd719a33ab8a",
+    "memory/__init__.py": "053e04c7e55a202c3292edbe12124d81e0f3c7a248f7d6dcd33c3c4b6bb3c07c",
+    "memory/asset_store.py": "99fa61983872540bc7d049bc9972c7e11f56e17db144f2158e35541be604d449",
+    "memory/embeddings.py": "8a460feedcc6eef79c9192e01ed1b6f5ba60897965ef7309f2095ccb61ac4a4f",
+    "memory/episodic_memory.py": "d3204b960233de6a7603ad918d656cf1b5597ff1918868b0db2f78a4de0b3df2",
+    "memory/working_memory.py": "26ebf3ca13bc3e0d578650600cc598e1227c90b7d13367027ac3d12852fdc03b",
+    "tools/__init__.py": "f48059e3669827f42528063718d6376bae497d15c3d866d7ac3fddfd11f307b7",
+    "tools/calc_tools.py": "5fd9ae2686b204982c35ae3cab5867f45ec897fb766a6c955bcaab99707189f9",
+    "tools/registry.py": "87932cefb94cdcd9f7d91ed0649fe0db6c41ebc13cf3c31cdc01e362e47e342a",
+    "tools/vision_tools.py": "5e913d3f3d7d23712d1befa41018f1c9c513c5ce462c22d3b3117adab7980f4a",
+    "prompts/__init__.py": "1f891f3b19d1cfb99afe5ddb0a378e35b26f90f807ad7486e98f66f9334782e4",
+    "prompts/multimodal_cot.py": "67250aa0e20b01de98fda726447850a644e1f0978fa11dd1342e762c3f9fd8da",
+    "scripts/__init__.py": "887bd7eab9dbe77d943bbabc905f53fbd5f44baaec39a15a06f7e5695b1dff1b",
+    "scripts/benchmark.py": "14c86f39a802861b494507c3ce529bf7c22cd4bbbbc52bb2a0f03c2f234f1ed9",
+    "scripts/benchmark_common.py": "dbff3bf536de73a7890b666b8d14af3a404d85bcf8e7a724261293522767560b",
+    "scripts/benchmark_memory.py": "2ec34d09da39e4005bd39b3808f2bea37b7ad92a2d1901dcdfb8fe21a44685b8",
+    "scripts/benchmark_transformers.py": "4a8a01d87dac481138c968a4920ad547aa50eb95f097a99ee523513d0adc3f67",
+    "scripts/compare_benchmarks.py": "4f34f2c4de1831fd1a9245e23e25ee2ddd76c124519e7870443fe4281e8db053",
+    "scripts/demo.py": "0cef6d44ca2c1687f7671dad87372b5d51fd9dc83457fdf7a4678467008758c4",
+    "scripts/live_smoke.py": "7bb2ca0ed39d9bb5c6270ce8eca8e98d957a29096efcc28d67f07868d98ef3e9",
+    "scripts/validate.py": "4d059d83fcd57597ba1bb884cf06331a6133cdb5f7b4981b4a82bf93de25ae10",
+    "tests/test_api_contract.py": "1d45ba1437329e2bf06dc5aeaac8ad24e53024e3a433dfd9df57e75feb6a5e80",
+    "tests/test_benchmark_completion.py": "0678de087d8b64028f129422d3d9ce2efa7879566a4c608c27c482a70894a655",
+    "tests/test_benchmark_timing.py": "dfa59f2c90b0a739cf12619ede31ab5771411eaed5c8ac3962db879bc9d3c91d",
+    "tests/test_deadlines.py": "5dd1c7e695734c174925cf6d23dab37296b8ae9d21256f1212817db47b602c91",
+    "tests/test_memory_benchmark.py": "2b442dbd805f34154df2ef83e912087cc88b6184fdc17a12125696b71b30cad3",
+    "tests/test_tools_and_memory.py": "6c9c889ad80597b9e55fd9aa9e9d39c867b9dced18b2458780a76ca892cc2a84",
+    "app.py": "08817b252ff26adb3704e357ed38e9d5b87680f961a67ad99231e268eb08fee2"
+  },
+  "scope": "Local CPU tools and scripted controller; not model/GPU validation"
+}

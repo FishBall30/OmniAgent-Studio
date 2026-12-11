@@ -52,9 +52,9 @@ def test_native_adapter_does_not_fetch_remote_assets():
 def test_comparison_rejects_mismatches_and_preserves_distinct_clocks():
     common = {"request_manifest_sha256": "same", "request_config": {"max_output_tokens": 32},
               "revision": "fixed", "successful": 1, "output_tokens_per_second": 4}
-    native = {**common, "backend": "transformers-native-streaming", "results": [{"status": "ok",
+    native = {**common, "backend": "transformers-native-streaming", "results": [{"id": "q1", "status": "ok",
               "first_generated_token_seconds": 0.5, "first_nonempty_text_seconds": 0.8, "latency_seconds": 1}]}
-    api = {**common, "backend": "openai-compatible-streaming-api", "results": [{"status": "ok", "ttft_seconds": 0.9, "latency_seconds": 1.2}]}
+    api = {**common, "backend": "openai-compatible-streaming-api", "results": [{"id": "q1", "status": "ok", "ttft_seconds": 0.9, "latency_seconds": 1.2}]}
     report = compare(native, api)
     assert report["native"]["first_generated_token_p50_seconds"] == 0.5
     assert report["api"]["first_nonempty_http_content_p50_seconds"] == 0.9

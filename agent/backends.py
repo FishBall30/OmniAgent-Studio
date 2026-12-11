@@ -7,9 +7,10 @@ import json
 class OpenAIBackend:
     mode = "live-openai-compatible"
 
-    def __init__(self, base_url="http://127.0.0.1:8000/v1", model="omnitune-vlm", api_key="local", timeout=45):
+    def __init__(self, base_url="http://127.0.0.1:8000/v1", model="omnitune-vlm", api_key="local", timeout=45, http_client=None):
         from openai import OpenAI
-        self.client = OpenAI(base_url=base_url, api_key=api_key, timeout=timeout, max_retries=0)
+        self.client = OpenAI(base_url=base_url, api_key=api_key, timeout=timeout, max_retries=0,
+                             http_client=http_client)
         self.model = model
 
     def complete(self, messages, timeout=45):

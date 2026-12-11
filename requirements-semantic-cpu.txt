@@ -1,0 +1,12 @@
+# Isolated memory diagnostic profile; do not install into the Gradio/API venv.
+# Install a platform-matched CPU torch/torchvision pair first and record it.
+# The recorded Windows run inherits torch 2.15.0+cpu / torchvision 0.29.2+cpu.
+numpy==1.26.4
+Pillow==11.2.1
+scipy==1.17.1
+faiss-cpu==1.10.0
+sentence-transformers==3.4.1
+transformers==4.51.3
+tokenizers==0.21.1
+huggingface-hub==0.31.4
+scikit-learn==1.6.1

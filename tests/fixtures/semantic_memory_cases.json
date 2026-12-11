@@ -1,0 +1,29 @@
+{
+  "provenance": "assistant-authored diagnostic development fixture, not a public benchmark, human-labelled dataset or real user conversation",
+  "created_date": "2026-12-10",
+  "protocol": "Freeze facts and relevance before observing model outputs. Equal importance, no recency decay. Retired facts are excluded from relevance and retrieval. Metrics average over all queries, including misses; recall uses the number of relevant facts, MRR is truncated at the retrieved top 20.",
+  "facts": [
+    {"id":"index_old","text":"虚构项目青禾的旧版检索索引每天凌晨两点全量更新一次。","fact_key":"qinghe:index_refresh"},
+    {"id":"index_current","text":"青禾项目已取消夜间全量更新；当前每十五分钟把新增记录同步到检索索引。","fact_key":"qinghe:index_refresh","replace_id":"index_old"},
+    {"id":"sqlite_source","text":"青禾记忆系统把文本、版本和向量保存在SQLite数据库。FAISS文件只是可重建的索引，丢失后可从数据库恢复。"},
+    {"id":"asset_evidence","text":"图像摘要不能替代原始视觉证据。系统通过资产ID和内容哈希保留原图，需要核实数字或细节时重新打开原图。"},
+    {"id":"erase_request","text":"删除记忆属于有副作用的操作，只有获得明确删除指令后才执行，不能因为内容过旧或检索分数较低就自行清空记录。"},
+    {"id":"group_split","text":"数据集划分以原始视频或图像资产为组。同一视频剪出的片段必须进入同一个分区，不能分散到训练集和测试集。"},
+    {"id":"gradient_accumulation","text":"梯度累积把多次小批次的梯度合并后再更新参数，使有效批量增大，同时维持较小的单次前向与反向批量。"},
+    {"id":"validation_only","text":"开发集用于比较超参数和选择模型。最终测试集只用于完成选择后的报告，不参与调参或挑选最有利的配置。"},
+    {"id":"first_response","text":"首响应延迟从请求开始到首个非空输出到达为止。它和整段回答生成完毕的总耗时是不同指标，测量时还应说明网络与排队是否计入。"},
+    {"id":"explicit_replacement","text":"高语义相似度只提供潜在冲突候选，不能直接覆盖旧事实。替换需要相同实体属性的事实键和明确旧记录ID，并保留历史版本。"},
+    {"id":"learning_rate","text":"学习率预热是在训练开始阶段逐步提高学习率，用于减轻优化初期的不稳定；它本身不改变一个优化器更新所累计的样本数。"},
+    {"id":"token_denominator","text":"完整输入Token包含视觉表示、问题和回答，而assistant-only监督Token只统计实际参与答案损失的部分。两种计数不能混用同一个配比结论。"}
+  ],
+  "queries": [
+    {"id":"recover_after_restart","text":"进程重新启动时发现检索文件没了，已存下的回忆还能从哪里重建？","relevant_ids":["sqlite_source"]},
+    {"id":"refresh_today","text":"青禾现在还得等到半夜才能检索刚写进去的信息吗，多久会同步？","relevant_ids":["index_current"]},
+    {"id":"clip_leakage","text":"一段录屏切成很多小段，再随机把小段分别放去学习和考试，会不会把答案线索泄露过去？","relevant_ids":["group_split"]},
+    {"id":"small_memory_large_batch","text":"显卡装不下更大的单批样本，但想让一次参数更新看到更多例子，有什么办法？","relevant_ids":["gradient_accumulation"]},
+    {"id":"first_visible_output","text":"流式回答总共需要十秒，但用户第一下看到字等了多久应该怎样量？","relevant_ids":["first_response"]},
+    {"id":"similar_is_not_same_fact","text":"两条用户偏好意思很接近，是不是能把旧的直接擦掉，只留下新的？","relevant_ids":["explicit_replacement"]},
+    {"id":"tuning_split","text":"试了几套参数，要靠哪份数据挑赢家，哪份成绩应该留到最后公布？","relevant_ids":["validation_only"]},
+    {"id":"need_visual_detail","text":"之前那张表只记了一个概述，现在有人追问角落里的具体数字，该找回什么？","relevant_ids":["asset_evidence"]}
+  ]
+}

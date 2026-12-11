@@ -1,0 +1,21 @@
+{
+  "recorded_utc": "2026-12-10T00:32:06.568359+00:00",
+  "status": "timeout",
+  "command": [
+    "python",
+    ".local/download_bge.py"
+  ],
+  "timeout_seconds": 180,
+  "failure": "subprocess.TimeoutExpired",
+  "model": "BAAI/bge-small-zh-v1.5",
+  "revision": "7999e1d3359715c523056ef9478215996d62a620",
+  "completed_metadata_files": [
+    "1_Pooling/config.json",
+    "README.md",
+    "config.json",
+    "config_sentence_transformers.json"
+  ],
+  "weights_complete": false,
+  "model_inference_executed": false,
+  "source_script_sha256": "9b683baee6acacbe20e274b629025abae478aa5beabb585052bd551658e21501"
+}

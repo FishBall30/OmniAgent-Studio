@@ -55,6 +55,8 @@ def main():
     parser.add_argument("--warmup", type=int, default=1)
     parser.add_argument("--max-pixels", type=int, default=256*28*28)
     args = parser.parse_args()
+    if args.output.exists() or args.output.is_symlink():
+        parser.error("output must be a new file; preserve previous evidence")
     if not args.model_path.is_dir() or not 1 <= args.max_output_tokens <= 2048 or not 0 <= args.warmup <= 10:
         parser.error("existing local model directory, output tokens1..2048, warmup0..10 required")
     if not 56*56 <= args.max_pixels <= 1024*28*28:
@@ -99,10 +101,15 @@ def main():
             expected_count = int(output.shape[1]-inputs.input_ids.shape[1])
             if metrics["completion_tokens"] != expected_count:
                 raise ValueError("stream callback token count differs from generated sequence")
-            return {"id": row["id"], "status": "ok" if metrics["completion_tokens"] else "empty", **metrics,
+            answer = processor.batch_decode(output[:, inputs.input_ids.shape[1]:], skip_special_tokens=True)[0]
+            eos_ids = getattr(model.generation_config, "eos_token_id", None)
+            eos_ids = {eos_ids} if isinstance(eos_ids, int) else set(eos_ids or [])
+            last_id = int(output[0, -1]) if expected_count else None
+            finish_reason = "eos" if last_id in eos_ids else "length" if expected_count >= args.max_output_tokens else "other"
+            return {"id": row["id"], "status": "ok" if answer.strip() else "empty", **metrics,
                     "preprocess_seconds": generation_start-start, "generate_wall_seconds": end-generation_start,
-                    "latency_seconds": end-start,
-                    "answer": processor.batch_decode(output[:, inputs.input_ids.shape[1]:], skip_special_tokens=True)[0]}
+                    "latency_seconds": end-start, "answer": answer,
+                    "finish_reason": finish_reason, "truncated": finish_reason == "length"}
         except (ValueError, RuntimeError, OSError) as exc:
             return {"id": row["id"], "status": "failed", "error_type": type(exc).__name__,
                     "latency_seconds": time.perf_counter()-start}
@@ -125,13 +132,17 @@ def main():
         "dtype": args.dtype, "attention": "sdpa", "load_seconds_excluded": load_seconds,
         "warmup": args.warmup, "warmup_results": warmup_results, "wall_seconds": wall,
         "requests": len(rows), "successful": len(successful), "results": results, "environment": env,
+        "status_counts": {status: sum(row["status"] == status for row in results)
+                          for status in sorted({row["status"] for row in results})},
+        "successful_definition": "Completed generate call with nonblank decoded text; EOS-only output remains empty even though it emitted a token.",
         "first_generated_token_p50_seconds": statistics.median(first) if first else None,
         "output_tokens_per_second": sum(row["completion_tokens"] for row in successful)/wall,
         "measurement": "Host wall clock from preprocessing start; generated token observed via streamer.put after prompt callback. Not GPU kernel time.",
         "comparison_limit": "API TTFT includes HTTP, server queue and text chunk buffering; native token TTFT differs. Compare first_nonempty_text_seconds cautiously and report both boundaries.",
         "cache_state": "Model loaded once; no cross-request KV cache reused; within-request use_cache=True"}
     args.output.parent.mkdir(parents=True, exist_ok=True)
-    args.output.write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
+    with args.output.open("x", encoding="utf-8") as handle:
+        json.dump(report, handle, ensure_ascii=False, indent=2)
     print(json.dumps({"output": str(args.output), "successful": len(successful), "requests": len(rows)}))
     return 0 if len(successful) == len(rows) and all(r["status"] == "ok" for r in warmup_results) else 1
 

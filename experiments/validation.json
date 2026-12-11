@@ -1,5 +1,5 @@
 {
-  "recorded_utc": "2026-12-09T03:52:30.130685+00:00",
+  "recorded_utc": "2026-12-11T02:38:23.584855+00:00",
   "python": "3.12.10",
   "platform": "Windows",
   "checks": [
@@ -23,13 +23,13 @@
         "-q"
       ],
       "exit_code": 0,
-      "stdout": "..................................                                       [100%]\n34 passed in 2.31s\n",
+      "stdout": ".................................................                        [100%]\n49 passed in 2.41s\n",
       "stderr": ""
     }
   ],
   "source_sha256": {
     "agent/__init__.py": "422a649641a3b23ef848f3d2ddc83c8c8dead1744c5c806c3c779a68b1616937",
-    "agent/backends.py": "8a7b7f4904ee0f61834655c9a9e325a2bf9ba28154535c97329802e855cee737",
+    "agent/backends.py": "9140bd805f615a6fa025d0fb93ed64e0baf4c25a815f7c28ec15535de95cfe4c",
     "agent/factory.py": "26c7ad3ada2088ac1d862163c048baf6faeac92c4339fcfe2c5ae6fc2851ed4b",
     "agent/runner.py": "9cd3751d88221eff3a2d36f3d79a8c651ce80d073d7b936d19ddbd719a33ab8a",
     "memory/__init__.py": "053e04c7e55a202c3292edbe12124d81e0f3c7a248f7d6dcd33c3c4b6bb3c07c",
@@ -44,16 +44,20 @@
     "prompts/__init__.py": "1f891f3b19d1cfb99afe5ddb0a378e35b26f90f807ad7486e98f66f9334782e4",
     "prompts/multimodal_cot.py": "67250aa0e20b01de98fda726447850a644e1f0978fa11dd1342e762c3f9fd8da",
     "scripts/__init__.py": "887bd7eab9dbe77d943bbabc905f53fbd5f44baaec39a15a06f7e5695b1dff1b",
-    "scripts/benchmark.py": "f394090f54d367be9a1632b569fe74fdaa8b5a37ebc53313bbf23d46bef3f19c",
+    "scripts/benchmark.py": "c90a260494afbff7542bd2fbee4907b8f2f4731a9d5f4fda7a31d02da2e04552",
     "scripts/benchmark_common.py": "dbff3bf536de73a7890b666b8d14af3a404d85bcf8e7a724261293522767560b",
-    "scripts/benchmark_transformers.py": "c5753d944aacce0b6605732afdb34b3760f1fa44e33632d20217cfb2db7c9dc7",
-    "scripts/compare_benchmarks.py": "7d593a906951f5f47fad3eb5e2efb4666f4eab42c24e715f912d012d0fccacc1",
+    "scripts/benchmark_memory.py": "2ec34d09da39e4005bd39b3808f2bea37b7ad92a2d1901dcdfb8fe21a44685b8",
+    "scripts/benchmark_transformers.py": "d20b7c458d9b9be8759647b5b51ac11211346650070f0d5aa656c263a9d1fb27",
+    "scripts/compare_benchmarks.py": "8679a57f56b091069cc6ffc411259c6d8a8154d3b3dbd572c9a028df53e331d1",
     "scripts/demo.py": "0cef6d44ca2c1687f7671dad87372b5d51fd9dc83457fdf7a4678467008758c4",
     "scripts/live_smoke.py": "7bb2ca0ed39d9bb5c6270ce8eca8e98d957a29096efcc28d67f07868d98ef3e9",
     "scripts/validate.py": "4d059d83fcd57597ba1bb884cf06331a6133cdb5f7b4981b4a82bf93de25ae10",
-    "tests/test_api_contract.py": "1d45ba1437329e2bf06dc5aeaac8ad24e53024e3a433dfd9df57e75feb6a5e80",
-    "tests/test_benchmark_timing.py": "116e44cea49b39734ae103782603306739221c0adf5495621d57fb04c3833b0b",
+    "tests/test_api_contract.py": "763ff1978a2aa24e0a1a769e229f0489e230042711141b4f7be0a79b9675082b",
+    "tests/test_benchmark_completion.py": "0678de087d8b64028f129422d3d9ce2efa7879566a4c608c27c482a70894a655",
+    "tests/test_benchmark_evidence.py": "b7883e7ad4c308109043c103d7b3246958136bc087df1cb56053f61a009c3ac3",
+    "tests/test_benchmark_timing.py": "dfa59f2c90b0a739cf12619ede31ab5771411eaed5c8ac3962db879bc9d3c91d",
     "tests/test_deadlines.py": "5dd1c7e695734c174925cf6d23dab37296b8ae9d21256f1212817db47b602c91",
+    "tests/test_memory_benchmark.py": "2b442dbd805f34154df2ef83e912087cc88b6184fdc17a12125696b71b30cad3",
     "tests/test_tools_and_memory.py": "6c9c889ad80597b9e55fd9aa9e9d39c867b9dced18b2458780a76ca892cc2a84",
     "app.py": "08817b252ff26adb3704e357ed38e9d5b87680f961a67ad99231e268eb08fee2"
   },
