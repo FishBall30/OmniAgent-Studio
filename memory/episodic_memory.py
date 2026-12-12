@@ -81,7 +81,8 @@ class EpisodicMemory:
         if not rows:
             return []
         matrix = np.stack([np.frombuffer(row["vector"], dtype=np.float32) for row in rows])
-        q = self.embedder.encode(query)
+        query_encoder = getattr(self.embedder, "encode_query", self.embedder.encode)
+        q = query_encoder(query)
         if self.index_backend == "faiss":
             index = self.faiss.IndexFlatIP(self.embedder.dimension)
             index.add(matrix)

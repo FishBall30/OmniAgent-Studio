@@ -1,0 +1,28 @@
+{
+  "started_utc": "2026-12-12T01:52:27.348462+00:00",
+  "finished_utc": "2026-12-12T01:52:35.229819+00:00",
+  "command": [
+    "python (isolated semantic CPU environment)",
+    "-m",
+    "scripts.benchmark_memory",
+    "--backend",
+    "bge",
+    "--model-path",
+    "../.local/models/bge-small-zh-v1.5",
+    "--revision",
+    "7999e1d3359715c523056ef9478215996d62a620",
+    "--work-dir",
+    "artifacts/semantic-memory/20261212-instruct",
+    "--output",
+    "experiments/2026-12-12-memory-instruct.json",
+    "--query-instruction",
+    "为这个句子生成表示以用于检索相关文章："
+  ],
+  "runner_sha256": "02ca6274ec0d17c4f9bd2ac4ed4551170f1d96841ce9bd48b7fa296bacef2c15",
+  "protocol_sha256": "53d9e0ee65226d90a25eea96be2ad70d60faa444a829a95f78a8274f214ea12b",
+  "exit_code": 0,
+  "elapsed_seconds": 7.881654299999354,
+  "stdout": "{\"output\": \"experiments\\\\2026-12-12-memory-instruct.json\", \"metrics\": {\"recall_at_1\": 0.75, \"recall_at_3\": 1.0, \"hit_at_1\": 0.75, \"reciprocal_rank_at_20\": 0.875}, \"restart_identical_rankings\": true}\n",
+  "stderr": "",
+  "redaction": "Only local workspace and home path prefixes replaced if present."
+}

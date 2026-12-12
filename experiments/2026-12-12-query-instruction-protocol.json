@@ -1,0 +1,27 @@
+{
+  "created_utc": "2026-12-12T01:52:12.711815+00:00",
+  "model": "BAAI/bge-small-zh-v1.5",
+  "revision": "7999e1d3359715c523056ef9478215996d62a620",
+  "model_card": "https://huggingface.co/BAAI/bge-small-zh-v1.5/blob/7999e1d3359715c523056ef9478215996d62a620/README.md",
+  "fixture_sha256": "b0e90e1a4e135ce60f1a400e3c10d15d36bd969e02c117b83eaad8067f3075df",
+  "model_sha256": "354763b9b1357bc9c44f62c6be2276321081ed2567773608c0d0785b61d5a026",
+  "arms": {
+    "plain": "",
+    "instruct": "为这个句子生成表示以用于检索相关文章："
+  },
+  "document_instruction": "",
+  "arm_order": [
+    "plain",
+    "instruct"
+  ],
+  "prior_observation": "Unprefixed BGE previously returned hit@1=7/8; this is an observed development fixture, not a blind test.",
+  "controls": "Frozen facts, relevance, importance, decay, CPU environment, model revision and source; only query prefix changes. New SQLite/FAISS store per arm; no label edits or answer-specific prompts.",
+  "metrics": [
+    "hit_at_1",
+    "recall_at_3",
+    "reciprocal_rank_at_20",
+    "per_query_relevant_rank"
+  ],
+  "limits": "8 assistant-authored queries; no statistical significance, generalization, speed or VLM/training claims. Report regressions and unchanged failures. No automatic production-default switch.",
+  "timeout_seconds_per_arm": 120
+}

@@ -15,7 +15,8 @@ def build_registry(root, *, semantic=False, index_backend="faiss"):
         path = os.environ.get("BGE_MODEL_PATH")
         if not path:
             raise ValueError("set BGE_MODEL_PATH to a downloaded BGE model for semantic mode")
-        embedder = BGEEmbedder(path, os.environ.get("BGE_REVISION"))
+        embedder = BGEEmbedder(path, os.environ.get("BGE_REVISION"),
+                               query_instruction=os.environ.get("BGE_QUERY_INSTRUCTION", ""))
     else:
         embedder = HashEmbedder()
     clip_path = os.environ.get("CLIP_MODEL_PATH") if semantic else None

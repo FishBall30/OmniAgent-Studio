@@ -1,0 +1,347 @@
+{
+  "results": [
+    {
+      "query_id": "recover_after_restart",
+      "ranked_ids": [
+        "sqlite_source",
+        "erase_request",
+        "asset_evidence",
+        "index_current",
+        "gradient_accumulation",
+        "first_response",
+        "explicit_replacement",
+        "group_split",
+        "token_denominator",
+        "validation_only",
+        "learning_rate"
+      ],
+      "relevant_ids": [
+        "sqlite_source"
+      ],
+      "similarities": [
+        0.6584193706512451,
+        0.5469005703926086,
+        0.535987377166748,
+        0.5269335508346558,
+        0.4834148585796356,
+        0.470615029335022,
+        0.4361322224140167,
+        0.4300905466079712,
+        0.39923930168151855,
+        0.3533371686935425,
+        0.3303339183330536
+      ],
+      "latency_seconds": 0.02789860000484623,
+      "recall_at_1": 1.0,
+      "recall_at_3": 1.0,
+      "hit_at_1": 1.0,
+      "reciprocal_rank_at_20": 1.0
+    },
+    {
+      "query_id": "refresh_today",
+      "ranked_ids": [
+        "index_current",
+        "sqlite_source",
+        "first_response",
+        "erase_request",
+        "token_denominator",
+        "asset_evidence",
+        "gradient_accumulation",
+        "explicit_replacement",
+        "group_split",
+        "validation_only",
+        "learning_rate"
+      ],
+      "relevant_ids": [
+        "index_current"
+      ],
+      "similarities": [
+        0.6820992827415466,
+        0.4973859190940857,
+        0.48357003927230835,
+        0.40791574120521545,
+        0.4052668809890747,
+        0.383179634809494,
+        0.35680240392684937,
+        0.3466816544532776,
+        0.3424417972564697,
+        0.26807889342308044,
+        0.25380223989486694
+      ],
+      "latency_seconds": 0.01791130000492558,
+      "recall_at_1": 1.0,
+      "recall_at_3": 1.0,
+      "hit_at_1": 1.0,
+      "reciprocal_rank_at_20": 1.0
+    },
+    {
+      "query_id": "clip_leakage",
+      "ranked_ids": [
+        "erase_request",
+        "group_split",
+        "first_response",
+        "index_current",
+        "explicit_replacement",
+        "sqlite_source",
+        "gradient_accumulation",
+        "token_denominator",
+        "asset_evidence",
+        "validation_only",
+        "learning_rate"
+      ],
+      "relevant_ids": [
+        "group_split"
+      ],
+      "similarities": [
+        0.5444837808609009,
+        0.5130129456520081,
+        0.49685919284820557,
+        0.48840194940567017,
+        0.47388771176338196,
+        0.46445202827453613,
+        0.4595237374305725,
+        0.434398353099823,
+        0.4244577884674072,
+        0.41273409128189087,
+        0.35225653648376465
+      ],
+      "latency_seconds": 0.021285199996782467,
+      "recall_at_1": 0.0,
+      "recall_at_3": 1.0,
+      "hit_at_1": 0.0,
+      "reciprocal_rank_at_20": 0.5
+    },
+    {
+      "query_id": "small_memory_large_batch",
+      "ranked_ids": [
+        "gradient_accumulation",
+        "asset_evidence",
+        "explicit_replacement",
+        "validation_only",
+        "index_current",
+        "first_response",
+        "erase_request",
+        "sqlite_source",
+        "token_denominator",
+        "group_split",
+        "learning_rate"
+      ],
+      "relevant_ids": [
+        "gradient_accumulation"
+      ],
+      "similarities": [
+        0.6429637670516968,
+        0.5053853988647461,
+        0.5009510517120361,
+        0.48333823680877686,
+        0.4684291183948517,
+        0.4594816565513611,
+        0.4477856755256653,
+        0.44238173961639404,
+        0.4379689693450928,
+        0.4359476566314697,
+        0.43358898162841797
+      ],
+      "latency_seconds": 0.019498899986501783,
+      "recall_at_1": 1.0,
+      "recall_at_3": 1.0,
+      "hit_at_1": 1.0,
+      "reciprocal_rank_at_20": 1.0
+    },
+    {
+      "query_id": "first_visible_output",
+      "ranked_ids": [
+        "first_response",
+        "index_current",
+        "gradient_accumulation",
+        "token_denominator",
+        "asset_evidence",
+        "explicit_replacement",
+        "learning_rate",
+        "erase_request",
+        "sqlite_source",
+        "group_split",
+        "validation_only"
+      ],
+      "relevant_ids": [
+        "first_response"
+      ],
+      "similarities": [
+        0.58686363697052,
+        0.5132927894592285,
+        0.4885053038597107,
+        0.4283662438392639,
+        0.4117337465286255,
+        0.39798828959465027,
+        0.3951207995414734,
+        0.3937504291534424,
+        0.3619381785392761,
+        0.3617997169494629,
+        0.31094613671302795
+      ],
+      "latency_seconds": 0.017580100015038624,
+      "recall_at_1": 1.0,
+      "recall_at_3": 1.0,
+      "hit_at_1": 1.0,
+      "reciprocal_rank_at_20": 1.0
+    },
+    {
+      "query_id": "similar_is_not_same_fact",
+      "ranked_ids": [
+        "explicit_replacement",
+        "erase_request",
+        "asset_evidence",
+        "index_current",
+        "sqlite_source",
+        "gradient_accumulation",
+        "token_denominator",
+        "group_split",
+        "first_response",
+        "learning_rate",
+        "validation_only"
+      ],
+      "relevant_ids": [
+        "explicit_replacement"
+      ],
+      "similarities": [
+        0.5408369898796082,
+        0.48993873596191406,
+        0.4829564094543457,
+        0.48157867789268494,
+        0.464488685131073,
+        0.45377761125564575,
+        0.4417320489883423,
+        0.4031066298484802,
+        0.3892132043838501,
+        0.3643604516983032,
+        0.3044259250164032
+      ],
+      "latency_seconds": 0.023159400006989017,
+      "recall_at_1": 1.0,
+      "recall_at_3": 1.0,
+      "hit_at_1": 1.0,
+      "reciprocal_rank_at_20": 1.0
+    },
+    {
+      "query_id": "tuning_split",
+      "ranked_ids": [
+        "validation_only",
+        "token_denominator",
+        "gradient_accumulation",
+        "sqlite_source",
+        "asset_evidence",
+        "first_response",
+        "group_split",
+        "index_current",
+        "explicit_replacement",
+        "erase_request",
+        "learning_rate"
+      ],
+      "relevant_ids": [
+        "validation_only"
+      ],
+      "similarities": [
+        0.4932194650173187,
+        0.48956945538520813,
+        0.48812004923820496,
+        0.4841625690460205,
+        0.46510690450668335,
+        0.4649258852005005,
+        0.45715880393981934,
+        0.43550020456314087,
+        0.4178558886051178,
+        0.414154052734375,
+        0.3385373651981354
+      ],
+      "latency_seconds": 0.026448799995705485,
+      "recall_at_1": 1.0,
+      "recall_at_3": 1.0,
+      "hit_at_1": 1.0,
+      "reciprocal_rank_at_20": 1.0
+    },
+    {
+      "query_id": "need_visual_detail",
+      "ranked_ids": [
+        "asset_evidence",
+        "explicit_replacement",
+        "token_denominator",
+        "gradient_accumulation",
+        "erase_request",
+        "first_response",
+        "sqlite_source",
+        "group_split",
+        "index_current",
+        "validation_only",
+        "learning_rate"
+      ],
+      "relevant_ids": [
+        "asset_evidence"
+      ],
+      "similarities": [
+        0.5276585817337036,
+        0.51499342918396,
+        0.48472797870635986,
+        0.4728366434574127,
+        0.46595513820648193,
+        0.4628080129623413,
+        0.46263501048088074,
+        0.445892333984375,
+        0.44538384675979614,
+        0.3638232946395874,
+        0.3020554184913635
+      ],
+      "latency_seconds": 0.027135999989695847,
+      "recall_at_1": 1.0,
+      "recall_at_3": 1.0,
+      "hit_at_1": 1.0,
+      "reciprocal_rank_at_20": 1.0
+    }
+  ],
+  "metrics": {
+    "recall_at_1": 0.875,
+    "recall_at_3": 1.0,
+    "hit_at_1": 0.875,
+    "reciprocal_rank_at_20": 0.9375
+  },
+  "queries": 8,
+  "stored_facts": 12,
+  "active_facts": 11,
+  "restart_identical_rankings": true,
+  "inactive_facts_excluded": true,
+  "recorded_utc": "2026-12-12T01:52:25.993334+00:00",
+  "backend": "bge",
+  "fixture_sha256": "b0e90e1a4e135ce60f1a400e3c10d15d36bd969e02c117b83eaad8067f3075df",
+  "model": "BAAI/bge-small-zh-v1.5",
+  "revision": "7999e1d3359715c523056ef9478215996d62a620",
+  "dimension": 512,
+  "query_instruction": "",
+  "document_instruction": "",
+  "python": "3.12.10",
+  "platform": "Windows",
+  "seed": 0,
+  "device": "cpu",
+  "torch_threads": 2,
+  "load_seconds": 11.167250099999364,
+  "source_git_head": "282e105dc6a0591be9b107e6119665d2decfc374",
+  "source_sha256": {
+    "scripts\\benchmark_memory.py": "4b4a0456ebf675dc32b5f793227a177eb59e06e2cde6d8a058a172874c846f90",
+    "memory\\embeddings.py": "2a52f302a589125aba3820ec37c63991fc3220cce8db8356d52d053e3477a520",
+    "memory\\episodic_memory.py": "564f2a2d1b7b57db61d1e87bd8c26f13e85cfcda99e199507386e133f040d02b"
+  },
+  "source_worktree_dirty": true,
+  "environment": {
+    "numpy": "1.26.4",
+    "faiss-cpu": "1.10.0",
+    "torch": "2.15.0",
+    "transformers": "4.51.3",
+    "sentence-transformers": "3.4.1"
+  },
+  "controls": "All importance=0.5; decay_per_day=0; deterministic storage IDs; passages unprefixed; query instruction recorded separately.",
+  "limitations": [
+    "Assistant-authored development fixture, not an independent benchmark or user data.",
+    "Actual BGE execution only when backend=bge; hash baseline is lexical, not semantic.",
+    "The hash test backend does not segment Chinese words and is not a competitive lexical/BM25 baseline.",
+    "Restart reconstructs FAISS from persisted SQLite vectors using the same loaded embedder.",
+    "Not VLM inference, CLIP validation, training, or proof of general retrieval quality."
+  ]
+}

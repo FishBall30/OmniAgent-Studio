@@ -28,14 +28,23 @@ class HashEmbedder:
 
 
 class BGEEmbedder:
-    def __init__(self, model_path: str, revision: str | None = None):
+    def __init__(self, model_path: str, revision: str | None = None, *, query_instruction: str = ""):
+        if not isinstance(query_instruction, str) or len(query_instruction) > 512:
+            raise ValueError("query instruction must be a string of at most 512 characters")
         from sentence_transformers import SentenceTransformer
         self.model = SentenceTransformer(model_path, revision=revision, trust_remote_code=False)
+        self.query_instruction = query_instruction
         self.name = f"bge:{model_path}@{revision or 'local-or-unpinned'}"
+        if query_instruction:
+            self.name += ':query-sha256=' + hashlib.sha256(query_instruction.encode()).hexdigest()
         self.dimension = self.model.get_sentence_embedding_dimension()
 
     def encode(self, text: str):
         return normalize(self.model.encode(text, normalize_embeddings=True))
+
+    def encode_query(self, text: str):
+        """Apply a retrieval instruction only to queries, never stored passages."""
+        return self.encode(self.query_instruction + text)
 
 
 class CLIPEmbedder:

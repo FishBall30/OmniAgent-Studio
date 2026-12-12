@@ -7,6 +7,7 @@ import argparse
 import hashlib
 import json
 import os
+import platform
 import sqlite3
 import subprocess
 import time
@@ -101,11 +102,14 @@ def main():
     parser.add_argument('--model-path', type=Path)
     parser.add_argument('--model-id', default='BAAI/bge-small-zh-v1.5')
     parser.add_argument('--revision')
+    parser.add_argument('--query-instruction', default='')
     parser.add_argument('--work-dir', type=Path, required=True)
     parser.add_argument('--output', type=Path, required=True)
     args = parser.parse_args()
-    if args.output.exists() or args.work_dir.exists():
+    if args.output.exists() or args.output.is_symlink() or args.work_dir.exists() or args.work_dir.is_symlink():
         parser.error('output and work-dir must be new to preserve evidence')
+    if args.query_instruction and args.backend != 'bge':
+        parser.error('query instruction is supported only for the BGE backend')
     fixture_bytes = args.fixture.read_bytes()
     fixture = json.loads(fixture_bytes)
     validate_fixture(fixture)
@@ -119,7 +123,8 @@ def main():
         os.environ['CUDA_VISIBLE_DEVICES'] = ''
         import torch
         torch.set_num_threads(2)
-        embedder = BGEEmbedder(str(args.model_path), revision=args.revision)
+        torch.manual_seed(0)
+        embedder = BGEEmbedder(str(args.model_path), revision=args.revision, query_instruction=args.query_instruction)
         if str(embedder.model.device) != 'cpu':
             raise RuntimeError('diagnostic profile requires CPU')
     else:
@@ -130,20 +135,25 @@ def main():
     report.update(recorded_utc=datetime.now(UTC).isoformat(), backend=args.backend,
                   fixture_sha256=fixture_hash, model=args.model_id if args.backend == 'bge' else embedder.name,
                   revision=args.revision if args.backend == 'bge' else None, dimension=embedder.dimension,
+                  query_instruction=args.query_instruction, document_instruction='',
+                  python=platform.python_version(), platform=platform.system(),
+                  seed=0 if args.backend == 'bge' else None,
+                  device='cpu', torch_threads=2 if args.backend == 'bge' else None,
                   load_seconds=load_seconds, source_git_head=subprocess.check_output(['git', 'rev-parse', 'HEAD'], text=True).strip(),
                   source_sha256={str(path): hashlib.sha256(path.read_bytes()).hexdigest() for path in
                                  [Path('scripts/benchmark_memory.py'), Path('memory/embeddings.py'), Path('memory/episodic_memory.py')]},
                   source_worktree_dirty=bool(subprocess.check_output(['git', 'status', '--porcelain'], text=True).strip()),
                   environment={name: version(name) for name in ['numpy', 'faiss-cpu'] +
                                (['torch', 'transformers', 'sentence-transformers'] if args.backend == 'bge' else [])},
-                  controls='All importance=0.5; decay_per_day=0; deterministic storage IDs; unprefixed queries and passages.',
+                  controls='All importance=0.5; decay_per_day=0; deterministic storage IDs; passages unprefixed; query instruction recorded separately.',
                   limitations=['Assistant-authored development fixture, not an independent benchmark or user data.',
                                'Actual BGE execution only when backend=bge; hash baseline is lexical, not semantic.',
                                'The hash test backend does not segment Chinese words and is not a competitive lexical/BM25 baseline.',
                                'Restart reconstructs FAISS from persisted SQLite vectors using the same loaded embedder.',
                                'Not VLM inference, CLIP validation, training, or proof of general retrieval quality.'])
     args.output.parent.mkdir(parents=True, exist_ok=True)
-    args.output.write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding='utf8')
+    with args.output.open('x', encoding='utf8') as handle:
+        json.dump(report, handle, ensure_ascii=False, indent=2)
     print(json.dumps({'output': str(args.output), 'metrics': report['metrics'], 'restart_identical_rankings': True}))
 
 
