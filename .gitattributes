@@ -8,3 +8,8 @@
 *.txt text eol=lf
 *.png binary
 *.jpg binary
+# These immutable measured artifacts have byte hashes; do not normalize EOLs.
+experiments/2026-12-12*.json -text
+experiments/2026-12-12*.log -text
+experiments/runs/20261212*/manifest.json -text
+experiments/runs/20261212*/output.log -text
