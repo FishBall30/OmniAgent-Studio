@@ -90,7 +90,8 @@ def main():
                      'image_feature_sha256': hashlib.sha256(vector.tobytes()).hexdigest(),
                      'repeat_allclose': True, 'elapsed_seconds_including_repeat': time.perf_counter() - begin})
     report = {'started_utc': started, 'finished_utc': datetime.now(UTC).isoformat(),
-              'evidence_tier': 'actual_pretrained_clip_cpu_inference_on_two_fixed_diagnostic_images',
+              'evidence_tier': 'actual_pretrained_clip_cpu_inference_on_fixed_diagnostic_images',
+              'diagnostic_image_count': len(rows),
               'model': controls['model'], 'revision': controls['revision'], 'device': 'cpu',
               'dimension': embedder.dimension, 'load_seconds': load_seconds, 'rows': rows,
               'text_vector_norms': [float(v) for v in np.linalg.norm(texts, axis=1)],

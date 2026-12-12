@@ -1,5 +1,5 @@
 {
-  "recorded_utc": "2026-12-12T01:59:30.110870+00:00",
+  "recorded_utc": "2026-12-12T02:04:00.774692+00:00",
   "python": "3.12.10",
   "platform": "Windows",
   "checks": [
@@ -23,7 +23,7 @@
         "-q"
       ],
       "exit_code": 0,
-      "stdout": "........................................................                 [100%]\n56 passed in 3.78s\n",
+      "stdout": "........................................................                 [100%]\n56 passed in 2.53s\n",
       "stderr": ""
     }
   ],
@@ -45,7 +45,7 @@
     "prompts/multimodal_cot.py": "67250aa0e20b01de98fda726447850a644e1f0978fa11dd1342e762c3f9fd8da",
     "scripts/__init__.py": "887bd7eab9dbe77d943bbabc905f53fbd5f44baaec39a15a06f7e5695b1dff1b",
     "scripts/benchmark.py": "c90a260494afbff7542bd2fbee4907b8f2f4731a9d5f4fda7a31d02da2e04552",
-    "scripts/benchmark_clip.py": "9c25d4591ebe52f0da8ae37a2faa0a9146b7ceb067ff9731eaa238611e1295ee",
+    "scripts/benchmark_clip.py": "8e8fb72637efc0224079e7ebadc3faf7b3f2d64e6c74eace5fd73085cda02047",
     "scripts/benchmark_common.py": "dbff3bf536de73a7890b666b8d14af3a404d85bcf8e7a724261293522767560b",
     "scripts/benchmark_memory.py": "4b4a0456ebf675dc32b5f793227a177eb59e06e2cde6d8a058a172874c846f90",
     "scripts/benchmark_transformers.py": "d20b7c458d9b9be8759647b5b51ac11211346650070f0d5aa656c263a9d1fb27",
