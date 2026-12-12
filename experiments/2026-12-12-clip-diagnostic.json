@@ -1,0 +1,103 @@
+{
+  "started_utc": "2026-12-12T01:57:29.966880+00:00",
+  "finished_utc": "2026-12-12T01:57:40.366730+00:00",
+  "evidence_tier": "actual_pretrained_clip_cpu_inference_on_two_fixed_diagnostic_images",
+  "model": "openai/clip-vit-base-patch32",
+  "revision": "3d74acf9a28c67741b2f4f2ea7635f0aaf6f0268",
+  "device": "cpu",
+  "dimension": 512,
+  "load_seconds": 8.661471500003245,
+  "rows": [
+    {
+      "image_id": "synthetic_chart",
+      "image_sha256": "af4c0331720b413bc75df868f2c7f4df126e4bd8c390cbe132dfec77bf64017f",
+      "ranking": [
+        {
+          "id": "chart",
+          "cosine": 0.23783576488494873
+        },
+        {
+          "id": "city",
+          "cosine": 0.13918937742710114
+        },
+        {
+          "id": "cat",
+          "cosine": 0.11867260932922363
+        },
+        {
+          "id": "moon",
+          "cosine": 0.10742413997650146
+        }
+      ],
+      "expected_candidate": "chart",
+      "expected_rank": 1,
+      "image_vector_norm": 0.9999999403953552,
+      "image_feature_sha256": "b9b9182a50df00e927ca90d21fe0f7cbca7675123a1bf8c81e11542645f93966",
+      "repeat_allclose": true,
+      "elapsed_seconds_including_repeat": 1.052509100001771
+    },
+    {
+      "image_id": "nasa_moon",
+      "image_sha256": "a262fbdb16a33f5aa03de71b0dd3067f0ddd5c6c3cb99e4f38e6119818efff66",
+      "ranking": [
+        {
+          "id": "moon",
+          "cosine": 0.2931957244873047
+        },
+        {
+          "id": "chart",
+          "cosine": 0.1391984522342682
+        },
+        {
+          "id": "cat",
+          "cosine": 0.11612458527088165
+        },
+        {
+          "id": "city",
+          "cosine": 0.10152901709079742
+        }
+      ],
+      "expected_candidate": "moon",
+      "expected_rank": 1,
+      "image_vector_norm": 1.0,
+      "image_feature_sha256": "02521c9548a34c2702a8b4991939482e4e4f03164b5889f0ee43623057ff9b0d",
+      "repeat_allclose": true,
+      "elapsed_seconds_including_repeat": 0.3118786000122782
+    }
+  ],
+  "text_vector_norms": [
+    0.9999999403953552,
+    1.0,
+    1.0,
+    1.0
+  ],
+  "expected_candidate_rank_1_count": 2,
+  "fixture_sha256": "11c0a4636e24e4141db96d5604675caaba6eba5a13732f6572ddc1a29ecd7cfe",
+  "source_report_sha256": "f86033e032b94da6ed4fe5ee510598d422e530fe259fb20d2c616be8e30e53b4",
+  "source_git_head": "beec7c8945e27f0956999b12dd067aeff2598f92",
+  "source_worktree_dirty": true,
+  "source_sha256": {
+    "scripts\\benchmark_clip.py": "9c25d4591ebe52f0da8ae37a2faa0a9146b7ceb067ff9731eaa238611e1295ee",
+    "memory\\embeddings.py": "2a52f302a589125aba3820ec37c63991fc3220cce8db8356d52d053e3477a520"
+  },
+  "environment": {
+    "torch": "2.15.0",
+    "transformers": "4.51.3",
+    "numpy": "1.26.4",
+    "Pillow": "11.2.1"
+  },
+  "controls": {
+    "model": "openai/clip-vit-base-patch32",
+    "revision": "3d74acf9a28c67741b2f4f2ea7635f0aaf6f0268",
+    "device": "cpu",
+    "torch_threads": 2,
+    "max_runtime_seconds": 120,
+    "scoring": "Normalized image/text features with cosine; all four candidates retained."
+  },
+  "limitations": [
+    "Assistant visually inspected both images before choosing labels and prompts.",
+    "Self-authored synthetic chart and one previously acquired NASA animation frame; no held-out benchmark.",
+    "No Chinese prompt evaluation; no BGE/CLIP fusion tuning; no model training.",
+    "Success demonstrates this diagnostic only, not general retrieval, OCR, or VLM reasoning quality."
+  ]
+}

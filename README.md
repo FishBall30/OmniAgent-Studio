@@ -7,7 +7,7 @@
 
 面试实战用多模态 Agent：保留视觉证据、按需裁剪与回查、受限计算、短期摘要、可持久化的长期记忆。用于本地研究与演示；尚未完成生产部署验收。
 
-**验证状态：** 本地工具、FAISS 索引、视频抽帧、记忆持久化与 scripted 调度闭环已实测。`artifacts/demo/demo.json` 是真实工具执行记录，但控制器是显式脚本，**不是 VLM 识图能力、vLLM 性能或 BGE/CLIP 语义检索成绩**。BGE已有另列的小规模CPU实测记录；CLIP未验证，真实VLM/vLLM链路仍待目标环境的`live_smoke`与评测。CI 徽章展示 GitHub 实际状态，不手工写 passing。
+**验证状态：** 本地工具、FAISS 索引、视频抽帧、记忆持久化与 scripted 调度闭环已实测。`artifacts/demo/demo.json` 是真实工具执行记录，但控制器是显式脚本，**不是 VLM 识图能力、vLLM 性能或 BGE/CLIP 语义检索成绩**。BGE与CLIP已有另列的小规模CPU实测记录；真实VLM/vLLM链路仍待目标环境的`live_smoke`与评测。CI 徽章展示 GitHub 实际状态，不手工写 passing。
 
 ## 三行启动（Python 3.12，已进入独立虚拟环境）
 
@@ -73,13 +73,15 @@ python app.py --mode live
 
 **BGE/CLIP 语义模式：** 安装 `requirements-semantic.txt`；分别从官方模型卡核验许可并下载固定 revision 到本地，设置 `BGE_MODEL_PATH`、可选 `CLIP_MODEL_PATH`，运行 `python app.py --mode live --semantic --data-root .local/semantic`。不允许将已有 Hash 存储换嵌入模型后继续使用；新模型要新建存储或明确重算。可使用官方 Hugging Face 或 ModelScope 下载，记录实际仓库、commit、文件哈希；镜像只影响下载渠道，不替代来源与许可核验。
 
-BGE和CLIP均可在CPU执行，语义检索本身不要求云GPU；当前CLIP适配器默认CPU，SentenceTransformer按其环境选择设备。本机可用RAM恢复后，已于2026-12-10运行真实BGE小模型的CPU检索诊断：12条自拟事实（替换后11条active）、8条固定查询，首位命中7/8、前三位8/8；SQLite重开与FAISS重建排序一致。模型与数据均有哈希，失败查询保留；这不是公开基准或完整Agent质量验收。CLIP仍未加载验证。详见[实测协议与原始结果](experiments/2026-12-10-memory-diagnostic.md)，复跑使用独立`requirements-semantic-cpu.txt`环境。
+BGE和CLIP均可在CPU执行，语义检索本身不要求云GPU；当前CLIP适配器默认CPU，SentenceTransformer按其环境选择设备。本机可用RAM恢复后，已于2026-12-10运行真实BGE小模型的CPU检索诊断：12条自拟事实（替换后11条active）、8条固定查询，首位命中7/8、前三位8/8；SQLite重开与FAISS重建排序一致。模型与数据均有哈希，失败查询保留；这不是公开基准或完整Agent质量验收。详见[实测协议与原始结果](experiments/2026-12-10-memory-diagnostic.md)，复跑使用独立`requirements-semantic-cpu.txt`环境。
+
+2026-12-12已实际加载固定revision的CLIP ViT-B/32，用两张固定图片与四条事先冻结的英语描述执行CPU诊断，两图的预期描述均排第一，重复编码一致。图像是自制图表和一张已取得的NASA动画帧；不能把2/2小例子当作检索准确率保证，也未验证中文、OCR、融合权重或数据过滤阈值。详见[模型哈希、原始分数与复现](experiments/2026-12-12-clip-diagnostic.md)。
 
 ## 测试、性能和复现
 
 2026-12-12新增查询指令对照：同环境、同模型、同8条冻结查询，空指令Top1=7/8，固定中文指令Top1=6/8，两侧Top3均8/8。新增退化样例与既有失败均保留；默认仍为空指令，`BGE_QUERY_INSTRUCTION`仅供显式实验。前缀只用于查询；配置变化要求新建记忆存储。详见[完整对照协议、排名与局限](experiments/2026-12-12-query-instruction.md)。
 
-2026-12-12整体验证：**55项测试通过，Ruff通过**（最新验证记录见`experiments/validation.json`）。评测明确区分缺终止事件、空文本和预算截断；两侧延迟只在共同成功ID上配对，同时保留全量失败。已有输出文件会被拒绝，防止新报告覆盖原始证据。详见[回归与失败记录](experiments/2026-12-10-benchmark-fixes.md)。
+2026-12-12整体验证：**56项测试通过，Ruff通过**（最新验证记录见`experiments/validation.json`）。评测明确区分缺终止事件、空文本和预算截断；两侧延迟只在共同成功ID上配对，同时保留全量失败。已有输出文件会被拒绝，防止新报告覆盖原始证据。详见[回归与失败记录](experiments/2026-12-10-benchmark-fixes.md)。
 
 ```bash
 pip install -r requirements-dev.txt

@@ -1,5 +1,5 @@
 {
-  "recorded_utc": "2026-12-12T01:54:21.748412+00:00",
+  "recorded_utc": "2026-12-12T01:59:30.110870+00:00",
   "python": "3.12.10",
   "platform": "Windows",
   "checks": [
@@ -23,7 +23,7 @@
         "-q"
       ],
       "exit_code": 0,
-      "stdout": ".......................................................                  [100%]\n55 passed in 4.09s\n",
+      "stdout": "........................................................                 [100%]\n56 passed in 3.78s\n",
       "stderr": ""
     }
   ],
@@ -45,6 +45,7 @@
     "prompts/multimodal_cot.py": "67250aa0e20b01de98fda726447850a644e1f0978fa11dd1342e762c3f9fd8da",
     "scripts/__init__.py": "887bd7eab9dbe77d943bbabc905f53fbd5f44baaec39a15a06f7e5695b1dff1b",
     "scripts/benchmark.py": "c90a260494afbff7542bd2fbee4907b8f2f4731a9d5f4fda7a31d02da2e04552",
+    "scripts/benchmark_clip.py": "9c25d4591ebe52f0da8ae37a2faa0a9146b7ceb067ff9731eaa238611e1295ee",
     "scripts/benchmark_common.py": "dbff3bf536de73a7890b666b8d14af3a404d85bcf8e7a724261293522767560b",
     "scripts/benchmark_memory.py": "4b4a0456ebf675dc32b5f793227a177eb59e06e2cde6d8a058a172874c846f90",
     "scripts/benchmark_transformers.py": "d20b7c458d9b9be8759647b5b51ac11211346650070f0d5aa656c263a9d1fb27",
@@ -56,6 +57,7 @@
     "tests/test_benchmark_completion.py": "0678de087d8b64028f129422d3d9ce2efa7879566a4c608c27c482a70894a655",
     "tests/test_benchmark_evidence.py": "b7883e7ad4c308109043c103d7b3246958136bc087df1cb56053f61a009c3ac3",
     "tests/test_benchmark_timing.py": "dfa59f2c90b0a739cf12619ede31ab5771411eaed5c8ac3962db879bc9d3c91d",
+    "tests/test_clip_diagnostic.py": "070a1416539bd093ef00056424ee6c28a083625f526dfc8819bb67f404cf8b09",
     "tests/test_deadlines.py": "5dd1c7e695734c174925cf6d23dab37296b8ae9d21256f1212817db47b602c91",
     "tests/test_memory_benchmark.py": "2b442dbd805f34154df2ef83e912087cc88b6184fdc17a12125696b71b30cad3",
     "tests/test_query_instruction.py": "2d4511a56df1ac02459e9dd9be801193ec5b58487a9edc639c03a6a10f3a12dc",

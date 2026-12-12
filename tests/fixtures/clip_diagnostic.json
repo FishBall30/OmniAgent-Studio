@@ -1,0 +1,48 @@
+{
+  "frozen_utc": "2026-12-12T01:55:53.271736+00:00",
+  "purpose": "Two-image engineering diagnostic frozen before any CLIP inference; not a quality benchmark.",
+  "candidates": [
+    {
+      "id": "chart",
+      "text": "A bar chart with two colored vertical bars on a white background."
+    },
+    {
+      "id": "moon",
+      "text": "A gray cratered lunar surface under a black sky."
+    },
+    {
+      "id": "cat",
+      "text": "A photograph of a cat sitting on a sofa."
+    },
+    {
+      "id": "city",
+      "text": "A street in a city with cars and tall buildings."
+    }
+  ],
+  "images": [
+    {
+      "id": "synthetic_chart",
+      "sha256": "af4c0331720b413bc75df868f2c7f4df126e4bd8c390cbe132dfec77bf64017f",
+      "expected_candidate": "chart"
+    },
+    {
+      "id": "nasa_moon",
+      "sha256": "a262fbdb16a33f5aa03de71b0dd3067f0ddd5c6c3cb99e4f38e6119818efff66",
+      "expected_candidate": "moon"
+    }
+  ],
+  "controls": {
+    "model": "openai/clip-vit-base-patch32",
+    "revision": "3d74acf9a28c67741b2f4f2ea7635f0aaf6f0268",
+    "device": "cpu",
+    "torch_threads": 2,
+    "max_runtime_seconds": 120,
+    "scoring": "Normalized image/text features with cosine; all four candidates retained."
+  },
+  "limitations": [
+    "Assistant visually inspected both images before choosing labels and prompts.",
+    "Self-authored synthetic chart and one previously acquired NASA animation frame; no held-out benchmark.",
+    "No Chinese prompt evaluation; no BGE/CLIP fusion tuning; no model training.",
+    "Success demonstrates this diagnostic only, not general retrieval, OCR, or VLM reasoning quality."
+  ]
+}

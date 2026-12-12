@@ -1,0 +1,10 @@
+{"completed_file": "config.json", "bytes": 4186}
+{"completed_file": "merges.txt", "bytes": 524657}
+{"completed_file": "preprocessor_config.json", "bytes": 316}
+{"completed_file": "special_tokens_map.json", "bytes": 389}
+{"completed_file": "tokenizer.json", "bytes": 2224041}
+{"completed_file": "tokenizer_config.json", "bytes": 592}
+{"completed_file": "vocab.json", "bytes": 862328}
+{"completed_file": "README.md", "bytes": 7942}
+Xet Storage is enabled for this repo, but the 'hf_xet' package is not installed. Falling back to regular HTTP download. For better performance, install the package with: `pip install huggingface_hub[hf_xet]` or `pip install hf_xet`
+{"completed_file": "pytorch_model.bin", "bytes": 605247071}

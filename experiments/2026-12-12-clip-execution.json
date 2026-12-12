@@ -1,0 +1,26 @@
+{
+  "started_utc": "2026-12-12T01:57:27.760467+00:00",
+  "finished_utc": "2026-12-12T01:57:41.823351+00:00",
+  "status": "completed",
+  "exit_code": 0,
+  "elapsed_seconds": 14.062999999994645,
+  "timeout_seconds": 120,
+  "command": [
+    "python",
+    "-m",
+    "scripts.benchmark_clip",
+    "--model-path",
+    "../.local/models/clip-vit-base-patch32",
+    "--source-report",
+    "experiments/2026-12-12-clip-download.json",
+    "--image",
+    "synthetic_chart=artifacts/demo/synthetic-chart.png",
+    "--image",
+    "nasa_moon=../OmniTune-VLM/data/raw/video_pilot_nasa_20261209/preview_frames/frame_00000000.jpg",
+    "--output",
+    "experiments/2026-12-12-clip-diagnostic.json"
+  ],
+  "stdout": "{\"rows\": [{\"image_id\": \"synthetic_chart\", \"image_sha256\": \"af4c0331720b413bc75df868f2c7f4df126e4bd8c390cbe132dfec77bf64017f\", \"ranking\": [{\"id\": \"chart\", \"cosine\": 0.23783576488494873}, {\"id\": \"city\", \"cosine\": 0.13918937742710114}, {\"id\": \"cat\", \"cosine\": 0.11867260932922363}, {\"id\": \"moon\", \"cosine\": 0.10742413997650146}], \"expected_candidate\": \"chart\", \"expected_rank\": 1, \"image_vector_norm\": 0.9999999403953552, \"image_feature_sha256\": \"b9b9182a50df00e927ca90d21fe0f7cbca7675123a1bf8c81e11542645f93966\", \"repeat_allclose\": true, \"elapsed_seconds_including_repeat\": 1.052509100001771}, {\"image_id\": \"nasa_moon\", \"image_sha256\": \"a262fbdb16a33f5aa03de71b0dd3067f0ddd5c6c3cb99e4f38e6119818efff66\", \"ranking\": [{\"id\": \"moon\", \"cosine\": 0.2931957244873047}, {\"id\": \"chart\", \"cosine\": 0.1391984522342682}, {\"id\": \"cat\", \"cosine\": 0.11612458527088165}, {\"id\": \"city\", \"cosine\": 0.10152901709079742}], \"expected_candidate\": \"moon\", \"expected_rank\": 1, \"image_vector_norm\": 1.0, \"image_feature_sha256\": \"02521c9548a34c2702a8b4991939482e4e4f03164b5889f0ee43623057ff9b0d\", \"repeat_allclose\": true, \"elapsed_seconds_including_repeat\": 0.3118786000122782}], \"output\": \"experiments\\\\2026-12-12-clip-diagnostic.json\"}\n",
+  "stderr": "Using a slow image processor as `use_fast` is unset and a slow processor was saved with this model. `use_fast=True` will be the default behavior in v4.52, even if the model was saved with a slow processor. This will result in minor differences in outputs. You'll still be able to use a slow processor with `use_fast=False`.\n",
+  "scope": "Actual offline pretrained CLIP CPU diagnostic; no GPU or paid endpoint."
+}
