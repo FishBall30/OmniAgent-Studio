@@ -6,7 +6,9 @@ computed from actual Windows file bytes; line-ending normalization changed the
 published bytes without changing parsed JSON values.
 
 The December 12 JSON/log evidence now has explicit `-text` attributes so Git
-preserves its measured bytes. Source code continues to use LF. The final staged
+preserves its measured bytes. The frozen CLIP diagnostic fixture in
+`tests/fixtures/clip_diagnostic.json` is preserved for the same reason.
+Source code continues to use LF. The final staged
 blobs were checked byte-for-byte against their working artifacts before commit.
 This corrects representation, not experiment values; earlier commits containing
 normalized evidence must not be used to verify the raw artifact hashes.
